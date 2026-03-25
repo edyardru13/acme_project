@@ -9,5 +9,9 @@ class BirthdayForm(forms.ModelForm):
         model = Birthday
         fields = '__all__'
         widgets = {
-            'birthday': forms.DateInput(attrs={'type': 'date'})
+            'birthday': forms.DateInput(
+                attrs={'type': 'date'}),
+            # 'birthday': forms.DateField(
+            #     input_formats=['%Y-%m-%d']
+            # )
         }
