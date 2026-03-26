@@ -10,7 +10,7 @@ class Birthday(models.Model):
         'Фамилия', blank=True, help_text='Необязательное поле', max_length=30
     )
     birthday = models.DateField('Дата рождения', validators=(real_age,))
-    # image = models.ImageField('Фото', upload_to='birthdays_images', blank=True)
+    image = models.ImageField('Фото', upload_to='birthdays_images', blank=True)
 
     class Meta:
         constraints = (
