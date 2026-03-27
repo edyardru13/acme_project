@@ -87,3 +87,14 @@ USE_TZ = True
 STATIC_URL = '/static/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+DATE_FORMAT = 'd.m.Y'  # 25.12.2023
+SHORT_DATE_FORMAT = 'd.m.y'  # 25.12.23
+DATE_INPUT_FORMATS = [
+    '%d.%m.%Y',
+    '%Y-%m-%d',
+]
+
+MEDIA_ROOT = BASE_DIR / 'media' 
+
+# SELECT birthday, pg_typeof(birthday) FROM birthday_birthday WHERE id = 1;
