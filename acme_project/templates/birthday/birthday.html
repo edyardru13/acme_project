@@ -7,16 +7,14 @@
       Калькулятор ожидания дня рождения
     </div>
     <div class="card-body">
-      <form method="post">
-        {% csrf_token %}
+      <form method="post" enctype="multipart/form-data">
         {% bootstrap_form form %}
         {% bootstrap_button button_type="submit" content="Отправить" %}
       </form>
     </div>
-  </div>
-  {% with data=form.instance %}
+  </div>  
+  {% with data=request.GET %}
     {% if form.is_valid %}
-      ID записи в БД: {{ data.id }}
       <h2>Привет, {{ data.first_name }} {{ data.last_name }}</h2>
       {% if birthday_countdown == 0 %}
         С днём рождения!
